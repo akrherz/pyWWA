@@ -4,41 +4,26 @@ dependencies:
  - affine
  # reported at https://github.com/ywangd/pybufrkit/issues/49
  - bitstring<5
- - cartopy>=0.18
  # Ensure modern behaviour
  - click>=8.5
  - codecov
- - cython
- - descartes
- - fiona
- # need to pin for comparables
- - freetype>=2.10
- - gdal
- - geojson
- - geopandas
  # talk to google
  - google-api-python-client
  - imagemagick
  # templating
  - jinja2
- - matplotlib>=3.3.0
+ # Help dep solver
+ - matplotlib>=3.11.0
  - metpy
  - metar>=1.7.0
  - mock
- # needed for fiona?
- - ncurses
- - netCDF4
- - numpy
- - pandas
  # geoplot usage
  - pillow
  - pint
  - pip
  - psycopg
- # Transient via pyIEM
- - pyarrow
  # discipline darly
- - pyiem
+ - pyiem>=1.29.0
  # BUFR processing
  - pybufrkit
  # Models
