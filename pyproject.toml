@@ -115,6 +115,12 @@ lint.per-file-ignores."util/*.py" = [
   "T201",
 ]
 
+[tool.pyrefly]
+project-includes = [
+  "**/*.ipynb",
+  "**/*.py*",
+]
+
 [tool.pytest]
 ini_options.filterwarnings = [
   "ignore:numpy.ndarray size changed:RuntimeWarning",
