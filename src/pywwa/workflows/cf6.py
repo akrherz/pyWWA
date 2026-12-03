@@ -1,10 +1,8 @@
 """Parse CF6 text products."""
 
-# 3rd Party
 import click
 from pyiem.nws.products.cf6 import parser
 
-# Local
 from pywwa import common
 from pywwa.database import get_database
 from pywwa.ldm import bridge

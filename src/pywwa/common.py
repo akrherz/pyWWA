@@ -1,6 +1,5 @@
 """Support lib for the parser scripts found in this directory"""
 
-import datetime
 import getpass
 import inspect
 import logging
@@ -9,6 +8,7 @@ import socket
 import sys
 import threading
 import traceback
+from datetime import UTC, datetime, timedelta
 from email.mime.text import MIMEText
 from io import StringIO
 
@@ -26,7 +26,7 @@ from pywwa import CTX, LOG, SETTINGS
 from pywwa.database import get_dbconn
 
 # http://bugs.python.org/issue7980
-datetime.datetime.strptime("2013", "%Y")
+datetime.strptime("2013", "%Y")
 EMAIL_TIMESTAMPS = []
 EMAIL_TIMESTAMPS_LOCK = threading.Lock()
 
@@ -42,7 +42,7 @@ class CustomFormatter(logging.Formatter):
         )
 
 
-def utcnow():
+def utcnow() -> datetime:
     """Return what utcnow is based on command line."""
     return utc() if CTX["utcnow"] is None else CTX["utcnow"]
 
@@ -149,7 +149,7 @@ def should_email() -> bool:
         while len(EMAIL_TIMESTAMPS) > email_limit:
             EMAIL_TIMESTAMPS.pop()
 
-        return delta > datetime.timedelta(hours=1)
+        return delta > timedelta(hours=1)
 
 
 def email_error(exp, message="", trimstr=100):
@@ -228,13 +228,11 @@ def send_message(plain, text, extra):
     CTX["JABBER"].send_message(plain, text, extra)
 
 
-def parse_utcnow(text) -> datetime.datetime:
+def parse_utcnow(text: str) -> datetime:
     """Parse a string into a datetime object."""
-    if text is None:
-        return None
     fmt = "%Y-%m-%dT%H:%M" if len(text) == 16 else "%Y-%m-%dT%H:%M:%SZ"
-    dt = datetime.datetime.strptime(text, fmt)
-    return dt.replace(tzinfo=datetime.timezone.utc)
+    dt = datetime.strptime(text, fmt)
+    return dt.replace(tzinfo=UTC)
 
 
 def disable_xmpp(f):
@@ -286,7 +284,7 @@ def init(f):
     @click.option(
         "-x",
         "--disable-xmpp",
-        default=getattr(f, "disable_xmppp", False),
+        default=getattr(f, "disable_xmpp", False),
         is_flag=True,
         help="Disable XMPP messaging",
     )
@@ -307,7 +305,7 @@ def init(f):
         ret = f(*args, **kwargs)
         # Step 6, run the reactor, but account for ugliness of pytest
         if not reactor.running:
-            reactor.run()
+            reactor.run()  # type: ignore
         return ret
 
     return decorated_function

@@ -46,7 +46,7 @@ def process_data(txn, buf):
     # When we are in realtime processing, do not consider old data, typically
     # when a WFO fails to update the date in their MND
     if not common.replace_enabled():
-        delta = (nws.valid - utcnow).total_seconds()
+        delta = (nws.valid - utcnow).total_seconds()  # type: ignore
         if delta < (-180 * 86400):  # 180 days
             raise ValueError(f"Very Latent Product! {nws.valid}")
         if delta > (6 * 3600):  # Six Hours
@@ -54,7 +54,7 @@ def process_data(txn, buf):
     if nws.warnings:
         common.email_error("\n".join(nws.warnings), buf)
     if nws.afos is None:
-        if nws.source[0] not in ["K", "P"]:
+        if nws.source and not nws.source.startswith(("K", "P")):
             return None
         raise ValueError("TextProduct.afos is null")
 
