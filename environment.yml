@@ -5,6 +5,8 @@ dependencies:
  # reported at https://github.com/ywangd/pybufrkit/issues/49
  - bitstring<5
  - cartopy>=0.18
+ # Ensure modern behaviour
+ - click>=8.5
  - codecov
  - cython
  - descartes

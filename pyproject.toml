@@ -26,7 +26,7 @@ dynamic = [
   "version",
 ]
 dependencies = [
-  "click",
+  "click>=8.5", # Ensure modern behaviour
   "geopandas",
   "metar>=1.7",
   "metpy",

@@ -17,6 +17,7 @@ All notable changes to this library are documented in this file.
 - Improve the memclient implementation, which sadly remains a poorly scoped
   one-off for IEM support.
 - Reload station table every 24 hours within DSM parser.
+- Require modern click to ensure behaviour of `-x` disable xmpp flag.
 
 ## **1.7.2** (18 Jun 2026)
 

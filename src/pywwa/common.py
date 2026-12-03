@@ -286,6 +286,7 @@ def init(f):
         "--disable-xmpp",
         default=getattr(f, "disable_xmpp", False),
         is_flag=True,
+        flag_value=True,
         help="Disable XMPP messaging",
     )
     def decorated_function(*args, **kwargs):
