@@ -1,9 +1,9 @@
 """pyWWA local module."""
 
-# stdlib
 import json
 import logging
 import os
+from typing import Any
 
 from twisted.internet import reactor
 
@@ -24,7 +24,7 @@ CTX_DEFAULTS = {
     "utcnow": None,
 }
 # hold reference to jabber client
-CTX = {
+CTX: dict[str, Any] = {
     "JABBER": None,  # Jabber client
     "LCLIST": [],  # List of twisted LoopingCall objects
 }
