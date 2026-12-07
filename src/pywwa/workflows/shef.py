@@ -1,14 +1,11 @@
 """SHEF product ingestor."""
 
-# stdlib
 import datetime
 import random
 import re
 from collections import namedtuple
 from zoneinfo import ZoneInfo
 
-# 3rd Party
-# pylint: disable=no-name-in-module
 import click
 from psycopg.errors import DeadlockDetected
 from pyiem.models.shef import SHEFElement
@@ -19,7 +16,6 @@ from twisted.internet import reactor
 from twisted.internet.defer import Deferred
 from twisted.internet.task import LoopingCall, deferLater
 
-# Local
 from pywwa import CTX, LOG, SETTINGS, common
 from pywwa.database import get_database, get_dbconnc
 from pywwa.ldm import bridge
