@@ -149,7 +149,7 @@ def test_gh316_rr3_correction():
 
 def test_accessdb_exception():
     """Test some GIGO raises an exception."""
-    shef.ACCESSDB_QUEUE[-99] = 0
+    shef.ACCESSDB_QUEUE[-99] = 0  # type: ignore
     shef.process_accessdb_frontend()
     shef.ACCESSDB_QUEUE.pop(-99)
 
@@ -303,6 +303,24 @@ def test_omit_report(cursor):
     row = cursor.fetchone()
     assert row["max_tmpf"] == 83
     assert row["report"] is not None
+
+    cursor.execute(
+        "update summary_2023 SET max_tmpf = 44 where iemid = -99 "
+        "and day = '2023-05-12' returning max_tmpf"
+    )
+    row = cursor.fetchone()
+    assert row["max_tmpf"] == 44
+
+    prod = shef.process_data(get_example_file("CORM6.txt"))
+    sync_workflow(prod, cursor)
+    cursor.execute(
+        "SELECT report, max_tmpf from summary_2023 "
+        "where iemid = -99 and day = '2023-05-12'"
+    )
+    row = cursor.fetchone()
+    assert row["max_tmpf"] == 83
+    assert row["report"] is not None
+
     ans = row["report"]
     prod = shef.process_data(get_example_file("CORM6_RTP.txt"))
     sync_workflow(prod, cursor)
