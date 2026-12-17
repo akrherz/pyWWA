@@ -1,18 +1,15 @@
 """LSR product ingestor"""
 
-# Stdlib
 import datetime
 import os
 import pickle
 
-# 3rd Party
 import click
 from pyiem import reference
 from pyiem.nws.products.lsr import parser as lsrparser
 from pyiem.util import utc
 from twisted.internet import reactor
 
-# Local
 from pywwa import LOG, common
 from pywwa.database import get_database
 from pywwa.ldm import bridge
