@@ -1,10 +1,8 @@
 """CWA Product Parser!"""
 
-# 3rd Party
 import click
 from pyiem.nws.products.cwa import parser
 
-# Local
 from pywwa import LOG, common, get_data_filepath
 from pywwa.database import get_database, get_dbconnc
 from pywwa.ldm import bridge
@@ -78,5 +76,6 @@ def main(*args, **kwargs):
     """Fire things up."""
     conn, cursor = get_dbconnc("mesosite")
     load_database(cursor)
+    cursor.close()
     conn.close()
     bridge(process_data, dbpool=get_database("postgis"))

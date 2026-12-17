@@ -8,10 +8,8 @@ This is a work in progress yet, notes and todo as follows:
 
 """
 
-# stdlib
 from datetime import timedelta
 
-# 3rd Party
 import click
 from pybufrkit.decoder import Decoder, generate_bufr_message
 from pybufrkit.renderer import NestedJsonRenderer
@@ -20,7 +18,6 @@ from pyiem.observation import Observation
 from pyiem.util import convert_value, utc
 from twisted.internet.task import LoopingCall
 
-# Local
 from pywwa import LOG, common, get_data_filepath
 from pywwa.database import get_database
 from pywwa.ldm import bridge
