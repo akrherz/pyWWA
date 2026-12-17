@@ -9,7 +9,7 @@ keywords = [
   "meteorology",
   "nws",
 ]
-license = { text = "Apache" }
+license = "Apache-2.0"
 authors = [
   { name = "daryl herzmann", email = "akrherz@gmail.com" },
 ]
