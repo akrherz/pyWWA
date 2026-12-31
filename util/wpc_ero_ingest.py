@@ -48,7 +48,7 @@ def run(cursor, fn, ttaaii, awipsid):
     data = data.replace("\000", "")
     tp = TextProduct(data, parse_segments=False, ugc_provider={})
     LOG.debug("For %s current: %s, tp.valid: %s", awipsid, current, tp.valid)
-    if tp.valid <= current:
+    if tp.valid is None or tp.valid <= current:
         return
     ts = tp.valid.strftime("%d%H%M")
     data = data.replace("KWNH 010000\n", f"KWNH {ts}\n")
@@ -57,9 +57,15 @@ def run(cursor, fn, ttaaii, awipsid):
     tmpfd = tempfile.NamedTemporaryFile(delete=False)
     with open(tmpfd.name, "wb") as fh:
         fh.write(data.encode("ascii"))
-    cmd = f"pqinsert -f IDS -p '{ttaaii} KWNH {ts} /p{awipsid}' {tmpfd.name}"
-    LOG.debug(cmd)
-    subprocess.call(cmd, shell=True)
+    cmd = [
+        "pqinsert",
+        "-f",
+        "IDS",
+        f"-p{ttaaii} KWNH {ts} /p{awipsid}",
+        tmpfd.name,
+    ]
+    LOG.info(" ".join(cmd))
+    subprocess.call(cmd)
     os.unlink(tmpfd.name)
 
 

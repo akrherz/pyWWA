@@ -12,7 +12,7 @@ import subprocess
 import tempfile
 import warnings
 from copy import deepcopy
-from datetime import datetime, timezone
+from datetime import UTC, datetime, timezone
 
 import geopandas as gpd
 import pandas as pd
@@ -58,7 +58,7 @@ def get_jabberconn():
     return JABBER["connection"]
 
 
-def compute_cycle(day, valid):
+def compute_cycle(day: int, valid: datetime):
     """Figure out an integer cycle that identifies this product."""
     if day == 1:
         if valid.hour in range(0, 6):
@@ -74,7 +74,9 @@ def compute_cycle(day, valid):
     return -1
 
 
-def fetch_ero(day: int, last_issue: datetime) -> gpd.GeoDataFrame:
+def fetch_ero(
+    day: int, last_issue: datetime
+) -> tuple[gpd.GeoDataFrame | None, pd.Series | None]:
     """Get the ERO from the WPC website."""
     # origin is IDP, www is akamai
     gdf = None
@@ -203,8 +205,8 @@ def save_df(cursor, gdf: pd.DataFrame, meta, day, cycle):
         threshold = get_threshold(row["OUTLOOK"])
         if threshold is None:
             continue
-        gdf.at[idx, "level"] = THRESHOLDS.index(threshold)
-        gdf.at[idx, "threshold"] = threshold
+        gdf.loc[idx, "level"] = THRESHOLDS.index(threshold)
+        gdf.loc[idx, "threshold"] = threshold
 
     for level, threshold in enumerate(THRESHOLDS):
         larger = gdf[gdf["level"] == level]
@@ -327,12 +329,12 @@ def main():
         last_issue = utc(1980)  # default ancient
         if day in current.index:
             # Naive, convert to aware
-            last_issue = current.at[day, "last_product_issue"].replace(
-                tzinfo=timezone.utc
+            last_issue = current.loc[day, "last_product_issue"].replace(  # type: ignore
+                tzinfo=UTC  # type: ignore
             )
         # Fetch ERO
-        gdf, meta = fetch_ero(day, last_issue)
-        if gdf is None:
+        gdf, meta = fetch_ero(day, last_issue)  # type: ignore
+        if gdf is None or meta is None:
             continue
         # Compare with what we have, abort if same or older
         maxissue = meta["ISSUE_TIME"]
