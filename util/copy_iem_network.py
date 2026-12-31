@@ -6,7 +6,7 @@ import requests
 
 from pywwa.database import get_dbconnc
 
-SERVICE = "https://mesonet.agron.iastate.edu/geojson/network.py"
+SERVICE = "https://iem.weather.im/geojson/network.py"
 
 
 def main(argv):
